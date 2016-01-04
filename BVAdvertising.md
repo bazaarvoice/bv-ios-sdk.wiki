@@ -2,7 +2,18 @@
 
 The BVAdvertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising is architected so that you can use all aspects of the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start) easily, with Bazaarvoice's shopper segment functionality built in.
 
->**NOTE:** iOS 9 introduced **App Transport Security**, which may negatively affect BVAdvertising. Please see [[iOS-9-Considerations]] for more details.
+>**NOTE:** iOS 9 introduced **App Transport Security**, which may negatively affect BVAdvertising. Please see [[iOS-9-Considerations]] for more details.  
+
+### Install BVAdvertising: 
+Simply add the following lines to your Podfile (if not already there):
+```ruby
+pod 'BVSDK'
+pod 'BVSDK/BVAdvertising'
+```
+and run `$ pod install` to install the SDK.  
+  
+Not using Cocoapods? Using Swift? See [[BVSDK-Installation]] for more information.
+
 
 ### Configure the BVAdvertising Module: 
 
@@ -11,6 +22,7 @@ The BVAdvertising module allows use of Bazaarvoice's powerful shopper segment da
 Include the following header in your project:
 
 ```objective-c
+#import <BVSDK/BVSDK.h>
 #import <BVSDK/BVAdvertising.h>
 ```
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -27,6 +39,7 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 Add the following to your Objective-C bridging header:
 
 ```objective-c
+#import <BVSDK/BVSDK.h>
 #import <BVSDK/BVAdvertising.h>
 ```
 
@@ -47,17 +60,9 @@ Once a user is authenticated inside your user login workflow, set user informati
 
 >**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to the `BVSDKManager sharedManager` object. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
   
-#### Adding information about the user 
- 
-The user auth string is an encrypted query string. In the documentation above, `date=2007­0527&userid=ID12345` is used as an example. This is then encrypted/signed appropriately, for security. You should add information (such as identity, demographics) in this query string, for example: `date=2007­0527&userid=ID12345&facebookId=abc123&age=28&gender=female`. Allowed keys (*userid, gender, age, etc*) are defined in `BVUser.h` This information can then be safely passed to `BVSDKManager.sharedManager` like below:
+#### Example Authentication String - for testing purposes
 
-#### Example Auth String - for testing purposes
-
-This profile below interested in "pets", "powersports", "gamefish" and others. See the Contextual Interests section below for further explanation.
-```objective-c
-[[BVSDKManager sharedManager] setUserWithAuthString:@"aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d"];
-```
-Once `setUser` has been called, Bazaarvoice's back-end systems will begin matching data to this user's profile. This process is near real-time, but not instant. The SDK will poll to update the user profile and should reflect the user's interests within seconds.
+If you don't have an authorization token set up yet, please refer to the example in [User Authentication Token](BVSDK-UserAuthentication)
 
 ---
 ## Google Mobile Ads

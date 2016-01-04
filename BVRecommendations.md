@@ -6,6 +6,26 @@ This page describes how you configure the BVRecommenationsManager in your iOS pr
 
 **NOTE:** Make sure you have your API Key and Client ID before configuring the managers!
 
+Also, you can check out the product recommendations example app under `/Example/BVProductRecsExample`!
+
+
+## Install the SDK
+1. Add the following line to your `Podfile`, if not already there:
+
+    ```ruby
+    pod 'BVSDK'
+    pod 'BVSDK/BVRecommendations'
+    ```
+
+
+  > **TIP**: If using Swift, make sure to add the `use_frameworks!` line to your Podfile! This alleviates the need to add an Objective-C bridging header. If you are using an Objective-C briding hearder in your Swift project please refer to [Apple's documentation on the process](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-ID126).
+
+1. Install the BVSDK with:
+
+   ```ruby
+   $ pod install
+   ```
+
 ## Configure the BVRecommendations Module:
 
 ### Objective-C
@@ -13,8 +33,8 @@ This page describes how you configure the BVRecommenationsManager in your iOS pr
 Include the following headers in your project:
 
 ```objective-c
-#include <BVSDK/BVRecommendations.h>
-#include <BVSDK/BVRecommendationsUI.h>  // Optional only if you are using the BVRecommendationsUI SDK module
+#include <BVSDK/BVSDK.h>
+#include <BVSDK/BVRecommendations.h> 
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -31,24 +51,28 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 Add the following to your Objective-C Bridging Header:
 
 ```objective-c
-#include <BVSDK/BVRecommendations.h>
-#include <BVSDK/BVRecommendationsUI.h> // Optional only if you are using the BVRecommendationsUI SDK module
+#include <BVSDK/BVSDK.h>
+#include <BVSDK/BVRecommendations.h> // Optional only if you are using the BVRecommendationsUI SDK module
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```swift
 BVSDKManager.sharedManager().staging = true // Set to false for production!
-BVSDKManager.sharedManager().cliendId = "YOUR_CLIENT_ID"
+BVSDKManager.sharedManager().clientId = "YOUR_CLIENT_ID"
 BVSDKManager.sharedManager().apiKeyShopperAdvertising = "YOUR_API_KEY"
 BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
 ```
 
-##### Set User Information
+### Set User Information
 
-Once the BVAdvertising module is initialized, you can also set an authenticated user for profile matching. Please refer to [BVSDK User Authentication](BVSDK-UserAuthentication) for steps on how to accomplish this.
+Once a user is authenticated inside your user login workflow, set user information inside the `BVSDKManager sharedManager` object. 
 
-This step is not required, however the end-user may recieve trending product recommendations over personalized recommendations.
+>**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to the `BVSDKManager sharedManager` object. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
+  
+#### Example Authentication String - for testing purposes
+
+If you don't have an authorization token set up yet, please refer to the example in [User Authentication Token](BVSDK-UserAuthentication)
 
 ## Use the BVGetShopperProfile API
 
@@ -63,7 +87,7 @@ Here's an example of utilizing the recommendations API:
   
     [recs fetchProductRecommendations:50 withInterest:nil withCompletionHandler:^(BVShopperProfile * _Nullable profile, NSError * _Nullable error) {
         // completion
-        if (!error && proilfe){
+        if (!error && profile){
             // success, we now have the shopper profile recommendations.
         } else {
             // handle error

@@ -1,6 +1,6 @@
-Once you have [installed](BVSDKInstallation) the required BVSDK core modules and product modules you want to work with. You will need to configure each BVSDK module to use the module features.
+After you have [installed](../BVSDK-Installation) the required BVSDK core modules and products, you can configre the BVSDK in your Objective-C or Swift project.
 
-For configuration options, please see the BVSDK module page you are interested in. Each top-level SDK module provides a minimal configuration for getting the SDK up and running. For a deeper walkthrough, follow one of the step-by-step tutorials under a module, where available.
+For each module you install, check the module configuration instructions below:
 
 ### BVSDK Modules
 

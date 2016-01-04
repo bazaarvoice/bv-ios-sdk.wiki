@@ -2,29 +2,17 @@
 
 The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that can be installed. 
 
-* **Product Recommendations (BVRecommendations) and Recommendations UI (BVRecommendationsUI)** - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
-* **Targeted Advertising (BVAdvertising)** - Provides access to highly targeted advertising, powered by Google Mobile Ads.
-* **Conversations (BVConversations)** - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
-
-The BVSDK modular-architecture is presented below:
-
-[[/img/bvsdk_architecture.png]] 
+* **Product Recommendations** ("BVRecommendations" and "BVRecommendationsUI") - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
+* **Targeted Advertising** ("BVAdvertising") - Provides access to highly targeted advertising, powered by Google Mobile Ads.
+* **Conversations** ("BVConversations") - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 
 # Installation
 
-Follow these steps for installing the BVSDK:
+1. Install the SDK with [CocoaPods (recommended)](#cocoa-pods-installation)
+   1. Alternatively, you can install the SDK [manually](#manual-installation).
 
-**Choose an install method**
+2. [Add the required import statements](#add-required-imports)
 
-1. [CocoaPods](#cocoa-pods-installation) (recommended)
-
-  or
-
-2. [Manual Install](#manual-installation).
-
-**Add the imports**
-
-Finally, [configure your imports](#add-required-imports)
 
 ## Cocoa Pods Installation
 
@@ -32,22 +20,18 @@ Finally, [configure your imports](#add-required-imports)
 
 The simplest way to add the BVSDK to your project is through [CocoaPods](http://cocoapods.org). If you do not have CocoaPods installed you can follow the [Cocoapods Installation Instructions](https://cocoapods.org/#install).
 
-### Initialize Cocoapods
+### Edit your Podfile
 
-Cocoapods requires the use of an XCode `.xcworkspace` to build the Pod dependencies. For initial setup of creating the `Podfile` and `.xcworkspace` simply run `$ pod init` from a Terminal at the location of your `.xcproject` file.  You only need to do this once.
-
-### Edit Podfile Contents
-
-A complete `Podfile` that installs all the BVSDK modules for a project named `ExampleProject` would look like the example below. Only include the `pod` statements that you need. Lines beginning with `#` are ruby comments to help guide you which pod dependencies you need.
+A complete `Podfile` that installs all the BVSDK modules is shown below. Only include the `pod` statements that you need.
 
 ```ruby
 # Add use_frameworks! ONLY if you are building with Swift and are NOT using an Objective-C bridging header. Then uncomment the following line:
 #use_frameworks!
 
-target 'ExampleProject' do
+target 'YOUR_TARGET_NAME' do
    # Default install: Installs BVConversations and core modules.
    pod "BVSDK"
-   # # Default install: Installs BVConversations and core modules.
+   # Default install: Installs BVConversations and core modules.
    pod "BVSDK/BVConversations"
    # Installs BVAdvertising and core modules.
    pod "BVSDK/BVAdvertising"
@@ -67,7 +51,7 @@ Great! The SDK is included in your project. You can now add the required imports
 You can install the SDK by cloning or downloding this library and adding the source files to your project: 
  
 1. Clone this repo, or download it with the "download zip" button:    
- [![Download from master](http://i.imgur.com/q3HUYCY.png|height=30px)](https://github.com/bazaarvoice/bv-ios-sdk-dev/archive/master.zip)
+ [![Download from master](http://i.imgur.com/q3HUYCY.png|height=30px)](https://github.com/bazaarvoice/bv-ios-sdk/archive/master.zip)
 1. Highlight the source folders you want to add, under `/Pod/`  
  [[/img/bvsdk-select-files.png|height=200px]]    
 
@@ -92,20 +76,22 @@ You can install the SDK by cloning or downloding this library and adding the sou
 
 The imports for header files will differ depending on whether your project is Objective-C or Swift+Objective-C bridging header, or a Swift project using dynamic frameworks. The samples below provide you a sample of the fully installed BVSDK. However, you only need to include the headers that map to the modules you installed.
 
-### Imports for Objective-C or Objective-C Bridging Header
+### Objective-C or Objective-C-Bridging-Header
 
 ```objective-c
 // Import BVSDK.h for all modules, including BVConversations
 #import <BVSDK/BVSDK.h>
 // Import BVAdvertising.h when using BVAdvertising
 #import <BVSDK/BVAdvertising.h>
+// Import BVConversations.h when using BVConversations
+#import <BVSDK/BVConversations.h>
 // Import BVRecommendations.h when using BVRecommendations
 #import <BVSDK/BVRecommendations.h>
 // Import BVRecommendationsUI.h when using BVRecommendationsUI
 #import <BVSDK/BVRecommendationsUI.h>
 ```
 
-### Imports for Swift project using dynamic frameworks
+### Swift project using dynamic frameworks
 
 For Swift compilation, you will need to add only one import to *each `.swift`* file that references the BVSDK:
 
@@ -118,5 +104,3 @@ import BVSDK
 Google's Mobile Advertising SDK does not support the use of dynamic frameworks. If you try to install the Google Mobild Ads SDK via your `Podfile` and use `use_frameworks!` in your `Podfile`, you will not be able to link. This is because Swift does not support static frameworks.
 
 You can workaround this issue by downloading and installing the [Google Mobile SDK manually](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start#manually_using_the_sdk_download).
-
-
