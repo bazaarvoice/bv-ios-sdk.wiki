@@ -4,6 +4,7 @@
 * [Module Configuration](./BVSDK-Module-Configuration)
   * [Advertising](./BVAdvertising)
   * [Conversations](./BVConversations)
+    * [Authenticity - iovation](./iovation)
   * [Recommendations](./BVRecommendations) (BETA!)
   * [Recommendations UI](./BVRecommendationsUI) (BETA!)
 * [User Authentication Token](./BVSDK-UserAuthentication)
