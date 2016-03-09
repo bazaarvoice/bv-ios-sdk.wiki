@@ -20,7 +20,7 @@ request.fingerPrint = blackbox;
 
 ## Sample Application
 
-The Converstaions Kitchen Sink application contains iovation hooks that are enabled when you add the `iovation.framework` to the project. If want to run the Kitchen Sink app with iovation, just follow these steps:
+The Conversations Kitchen Sink application contains iovation hooks that are enabled when you add the `iovation.framework` to the project. If want to run the Kitchen Sink app with iovation, just follow these steps:
 
 1. From a terminal navigate to `/Examples/Conversations/KitchenSkink` and run `pod install`.
 1. Run `open BVSample.xcworkspace`
