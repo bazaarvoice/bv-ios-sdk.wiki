@@ -1,6 +1,6 @@
 ## Autenticity Support using iovation device fingerprinting
 
-Bazaarvoice has partenered with iovation, and industry leader in device reputation technology, to ensure authenticity of user generated content. The Bazaarvoice native mobile SDKs for Android and iOS support the ability to include the iovation fingerprint along with Converstaions API requests using the `BVPost` request object. 
+Bazaarvoice has partenered with iovation, and industry leader in device reputation technology, to ensure authenticity of user generated content. The Bazaarvoice native mobile SDKs for Android and iOS support the ability to include the iovation fingerprint along with Conversations API requests using the `BVPost` request object. 
 
 Please contact your Bazaarvoice support representative to request an evaluation of the iovation integration. Further tehcnical information can be found on the (Bazaarvoice developer portal)[https://developer.bazaarvoice.com/apis/conversations/tutorials/device_fingerprinting].
 
