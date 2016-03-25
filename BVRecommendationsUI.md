@@ -66,7 +66,7 @@ Once the BVSDK is initialized, you should set an authenticated user for profile 
 
 ## Add the Recommendations User Interface
 
-Product Recommendations views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive a `BVProduct` object that contains its assets, and the app (rather than the SDK) is then responsible for displaying them.
+Product Recommendations are simply views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive a `BVProduct` object that contains its assets, and the app (rather than the SDK) is then responsible for displaying them.
 
 ### Built-in views
 
@@ -85,6 +85,7 @@ Similarly, these classes should be used as the base class of the view you show t
 
 
 ### Example usage of `BVProductRecommendationsCollectionView` 
+
 
 
 
