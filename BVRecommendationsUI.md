@@ -5,12 +5,11 @@
 The BVRecommendationsUI component provides fully customizable views you can easily add to your iOS project. Installation and configuration instructions are given below. Or, if you just want to dig into the code, see the product recommendations example under `/Example/BVProductRecsExample`. 
 
 ## Install the SDK
-1. Add the following line to your `Podfile`, if not already there:
+1. Add the following line to your `Podfile`:
 
     ```ruby
     pod 'BVSDK'
     pod 'BVSDK/BVRecommendations'
-    pod 'BVSDK/BVRecommendationsUI'
     ```
 
 
@@ -31,7 +30,6 @@ Include the following headers in your project:
 ```objective-c
 #include <BVSDK/BVSDK.h>
 #include <BVSDK/BVRecommendations.h>
-#include <BVSDK/BVRecommendationsUI.h>
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -45,12 +43,10 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 
 ### Swift
 
-Add the following to your Objective-C Bridging Header:
+Add the following import statement to your `AppDelegate`:
 
-```objective-c
-#include <BVSDK/BVSDK.h>
-#include <BVSDK/BVRecommendations.h>
-#include <BVSDK/BVRecommendationsUI.h>
+```swift
+import BVSDK
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -70,7 +66,8 @@ Once the BVSDK is initialized, you should set an authenticated user for profile 
 
 ## Add the Recommendations User Interface
 
-BVSDK provides three easy-to-use views for product recommendations. Each section below details how to implement them.  
+Product Recommendations views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive a `BVProduct` object that contains its assets, and the app (rather than the SDK) is then responsible for displaying them.
+
 #### Recommendations Carousel  
 
 A recommendations carousel is a horizontally scrolling collection of product recommendations. The product views are customizable to your app, and it is simple to use. Before beginning, ensure that you have successfully created yoru Swift project and configured Cocoapods as detailed in the instructions above. 
