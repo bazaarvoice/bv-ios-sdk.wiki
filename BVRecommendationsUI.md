@@ -68,6 +68,26 @@ Once the BVSDK is initialized, you should set an authenticated user for profile 
 
 Product Recommendations views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive a `BVProduct` object that contains its assets, and the app (rather than the SDK) is then responsible for displaying them.
 
+### Built-in views
+
+BVSDK provides the following view containers to show multiple product recommendations:  
+* `BVProductRecommendationsCollectionView`  
+* `BVProductRecommendationsTableView`  
+* `BVProductRecommendationsContainer`  
+
+These classes should be used as the base view for the container you show your product recommendations in.  
+BVSDK also provides the following view objects to show a single product recommendation:  
+* `BVRecommendationCollectionViewCell`  
+* `BVRecommendationTableViewCell`  
+* `BVProductRecommendationView`  
+
+Similarly, these classes should be used as the base class of the view you show the product recommendation in.  
+
+
+### Example usage of `BVProductRecommendationsCollectionView` 
+
+
+
 #### Recommendations Carousel  
 
 A recommendations carousel is a horizontally scrolling collection of product recommendations. The product views are customizable to your app, and it is simple to use. Before beginning, ensure that you have successfully created yoru Swift project and configured Cocoapods as detailed in the instructions above. 
