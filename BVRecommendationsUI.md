@@ -35,7 +35,7 @@ Include the following headers in your project:
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```objective-c
-[BVSDKManager sharedManager].staging = YES; // set to NO for production!
+[BVSDKManager sharedManager].staging = NO;
 [BVSDKManager sharedManager].clientId = @"YOUR_CLIENT_ID";
 [BVSDKManager sharedManager].apiKeyShopperAdvertising = @"YOUR_API_KEY";
 [[BVSDKManager sharedManager] setLogLevel:BVLogLevelError]; // Default is BVLogLevelError
@@ -52,8 +52,8 @@ import BVSDK
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```swift
-BVSDKManager.sharedManager().staging = true // Set to false for production!
-BVSDKManager.sharedManager().cliendId = "YOUR_CLIENT_ID"
+BVSDKManager.sharedManager().staging = false
+BVSDKManager.sharedManager().clientId = "YOUR_CLIENT_ID"
 BVSDKManager.sharedManager().apiKeyShopperAdvertising = "YOUR_API_KEY"
 BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
 ```
@@ -66,7 +66,7 @@ Once the BVSDK is initialized, you should set an authenticated user for profile 
 
 ## Add the Recommendations User Interface
 
-Product Recommendations are simply views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive a `BVProduct` object that contains its assets, and the app (rather than the SDK) is then responsible for displaying them.
+Product Recommendations are simply views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive an array of `BVProduct` objects that contains its assets, and the app (rather than the SDK) is then responsible for displaying each `BVProduct` object.
 
 ### Built-in views
 
@@ -85,6 +85,9 @@ Similarly, these classes should be used as the base class of the view you show t
 
 
 ### Example usage
+
+>**NOTE:** This following code samples are in Swift 2.0.
+
 Let's run through an example implementation of `BVProductRecommendationsCollectionView`. Following this example will produce a scrollable view of product recommendations, as shown below:  
 
 <p align="center"> [[/img/recs_ui_tutorial/carousel.gif|height=180px]] </p>
@@ -92,22 +95,35 @@ Let's run through an example implementation of `BVProductRecommendationsCollecti
 
 ##### First, we create a `BVRecommendationCollectionViewCell`  
 1) Create a collectionViewCell:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png|height=280px]] </p>
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCell.png|height=280px]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCell.png]] </p>
 <br>  
 
-2) Set it's superclass as `BVRecommendationCollectionViewCell` in the `DemoCell.swift` file, and add appropriate view outlets:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCellImplementation.png|height=160px]] </p>
-<br>  
+2) Set its superclass as `BVRecommendationCollectionViewCell` in the `DemoCell.swift` file, and add appropriate view outlets:  
+```swift
+class DemoCell: BVRecommendationCollectionViewCell {
+
+    @IBOutlet weak var productName : UILabel!
+    @IBOutlet weak var price : UILabel!
+    @IBOutlet weak var numReview : UILabel!
+    @IBOutlet weak var rating : UILabel!
+    @IBOutlet weak var productImageView : UIImageView!
+    @IBOutlet weak var starRating : HCSStarRatingView!
+
+}
+```
+
+>**TIP**: The `DemoCell` outlets above are suggestions for how to build a custom cell. These outlets map efficiently to each `BVProduct` data object. However, these outlets are not required and you can configure your cell any way you like!
 
 3) In `DemoCell.xib`, add and position your views and hook up your outlets:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCellNib.png|height=340px]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCellNib.png]] </p>
 <br>  
 
-##### Next, we want to create a `BVProductRecommendationsCollectionView`.  
-1) Create a UIViewController:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png|height=280px]] </p>
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoViewController.png|height=280px]] </p>
+##### Next, we want to create a `BVProductRecommendationsCollectionView`. 
+
+1) Create a `UIViewController`:  
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoViewController.png]] </p>
 <br> 
 
 2) Add an outlet for the collection view:  
@@ -117,11 +133,14 @@ Let's run through an example implementation of `BVProductRecommendationsCollecti
     }  
 ```  
 
-3) Add a `UICollectionView` to your nib, and set it's class to `BVProductRecommendationsCollectionView`:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNib.png|height=340px]] </p>
+3) Add a `UICollectionView` to your nib, and set its class to `BVProductRecommendationsCollectionView`:  
+
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNib.png]] </p>
 <br> 
-4) Hook up it's outlet:
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNibConnection.png|height=340px]] </p>
+
+4) Hook up the `BVProductRecommendationsCollectionView` to its outlet, `recommendationsView`:
+
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNibConnection.png]] </p>
 <br> 
 
 ##### Next, let's grab some product recommendations for this user:
@@ -163,6 +182,9 @@ class DemoViewController: UIViewController, UICollectionViewDelegate, UICollecti
     }
 ```
 3) Create a fill out `collectionView:cellForItemAtIndexPath:`:
+
+>**NOTE:** The image loading is done with [`SDWebImage`](https://github.com/rs/SDWebImage).
+
 ```swift
 func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
     
@@ -186,4 +208,4 @@ func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath ind
 The app should populate the collection view with product recommendations. Some styling will be needed to look good, however :smile: 
 
 ## iOS 9 considerations
-Many images are hosted via `http` still. iOS 9 will prevent those images from loading, causing product recommendations to look bad. To allow images to load properly, see the instructions provided in [iOS 9 Considerations](iOS-9-Considerations.md).
+Many product images are hosted via `http` still. iOS 9 will prevent those images from loading, causing product recommendations to look bad. To allow images to load properly, see the instructions provided in [iOS 9 Considerations](iOS-9-Considerations.md).
