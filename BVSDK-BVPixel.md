@@ -45,12 +45,18 @@ Add the following to your Objective-C bridging header:
 #import <BVSDK/BVSDK.h>
 ```
 
+Or if you are building with frameworks, just add the following to your .swift file:
+
+```swift
+#import BVSDK
+```
+
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```swift
 BVSDKManager.sharedManager().staging = true // Set to false for production!
 BVSDKManager.sharedManager().cliendId = "YOUR_CLIENT_ID"
-BVSDKManager.sharedManager().setLogLevel(BVLogLevel.AnalyticsOnly) // Default level is Error
+BVSDKManager.sharedManager().setLogLevel(BVLogLevel.AnalyticsOnly) // Default level is Error. Set to .AnalyticsOnly to trace events.
 ```
 
 ### Using BV Pixel to track transaction conversions: 
