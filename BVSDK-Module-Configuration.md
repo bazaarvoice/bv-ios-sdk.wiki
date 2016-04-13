@@ -9,3 +9,6 @@ For each module you install, check the module configuration instructions below:
 * [BVCurations](BVCurations)
 * [BVRecommendations](BVRecommendations)
 * [BVRecommendationsUI](BVRecommendationsUI)
+
+<p align="center"> [[/img/bvsdk_architecture.png]] </p>
+<br> 
