@@ -39,6 +39,8 @@ target 'YOUR_TARGET_NAME' do
    pod "BVSDK/BVRecommendations"
    # Installs BVRecommendations and BVRecommendationsUI plus core modules.
    pod "BVSDK/BVRecommendationsUI"
+    # Installs BVCurations and core modules.
+   pod "BVSDK/BVCurations"
 end
 ```
 
@@ -89,6 +91,8 @@ The imports for header files will differ depending on whether your project is Ob
 #import <BVSDK/BVRecommendations.h>
 // Import BVRecommendationsUI.h when using BVRecommendationsUI
 #import <BVSDK/BVRecommendationsUI.h>
+// Import BVCurations.h when using BVCurations
+#import <BVSDK/BVCurations.h>
 ```
 
 ### Swift project using dynamic frameworks

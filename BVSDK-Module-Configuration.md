@@ -6,5 +6,6 @@ For each module you install, check the module configuration instructions below:
 
 * [BVAdvertising](BVAdvertising)
 * [BVConversations](BVConversations)
+* [BVCurations](BVCurations)
 * [BVRecommendations](BVRecommendations)
 * [BVRecommendationsUI](BVRecommendationsUI)

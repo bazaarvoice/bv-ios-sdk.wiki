@@ -5,6 +5,7 @@
   * [Advertising](./BVAdvertising)
   * [Conversations](./BVConversations)
     * [Authenticity - iovation](./iovation)
+  * [Curations](./BVCurations)
   * [Recommendations](./BVRecommendations) (BETA!)
   * [Recommendations UI](./BVRecommendationsUI) (BETA!)
 * [BV Pixel](./BVSDK-BVPixel)
