@@ -1,5 +1,3 @@
-<iframe src="https://appetize.io/embed/982td94xbw5zkqwt87ng4vgmxm?device=iphone6&scale=100&autoplay=true&orientation=portrait&deviceColor=black" width="416px" height="870px" frameborder="0" scrolling="no"></iframe>
-
 ## Summary
 
 >**NOTE! Using the Curations BVSDK module requires you have your client id, API key and feed groups ready. If you need assistance please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**.
