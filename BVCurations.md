@@ -23,7 +23,7 @@ We'll use the `SDWebImage` pod to asynchronously download and cache images.
    $ pod install
    ```
 
-Then you can open the corresponding .xcworkspace file CocoaPods has created.
+Then you can open the corresponding `.xcworkspace` file CocoaPods has created.
 
 ## Configure the Curations Module:
 
@@ -38,22 +38,25 @@ Include the following headers in your project:
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```objective-c
-TODO.....
+	[[BVSDKManager sharedManager] setApiKeyCurations:@"YOUR_API_KEY"];
+    [[BVSDKManager sharedManager] setClientId:@"YOUR_CLIENT_ID"];
+    [[BVSDKManager sharedManager] setStaging:YES];  // Set to NO for production!
+    [[BVSDKManager sharedManager] setLogLevel:BVLogLevelError];
 ```
 
 ### Swift
 
-Add the following import statement to your `AppDelegate`:
+Add the following import statement to your `AppDelegate` and any Swift files that reference the BVSDK:
 
 ```swift
 import BVSDK
 ```
 
-Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
+Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function. Make sure to add your own API key and client ID!
 
 ```swift
   let mgr = BVSDKManager.sharedManager()
-  mgr.setLogLevel(BVLogLevel.Error)
+  mgr.setLogLevel(BVLogLevel.Error) // Set to Verbose to view all the API calls. Make sure to set to Error for release!
   mgr.staging = true;  // Set to false for release!
   mgr.apiKeyCurations = "YOUR_API_KEY"
   mgr.clientId = "YOUR_CLIENT_ID"
@@ -61,15 +64,15 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 
 ## Add the Curations User Interface
 
-The BVCurations module provides a subclass of a UICollectionView to post your Curations feed in: `BVCurationsCollectionView`. You will subclass `BVCurationsCollectionViewCell` to host each `BVCurationsFeedItem` object a the `BVCurationsCollectionView`.
+The **BVCurations** module provides a `BVCurationsCollectionView` which hosts the display data from the Curations REST API. In general all you need to to is subclass a `BVCurationsCollectionViewCell` with your own implementation and .xib and then add the content to the `BVCurationsCollectionView` via the `UICollectionViewDataSource` protocol messages like you would any UICollectionView type.
 
 Using the UI views provided by the BVSDK provide you with all the analytics events necessary for calculating end-user interactions and ROI reporting. Also, because of the flexibility that UICollectionView provides, you can build your display your feed any any grid and flow style you like.
 
-### Example usage
+### Example Usage
 
->**NOTE:** This following code samples are in Swift 2.0. This demo presumes you have an empty view controller and the BVCurations module successfully installed an initialized as described above.
+>**NOTE:** This following code samples are in Swift 2.0. This demo presumes you have an empty `ViewController.swift` file and the BVCurations module successfully installed an initialized as described above.
 
-The following example will produce a scrollable grid of a Curations feed, similar to the one below:  
+The following example will produce a scrollable grid with a Curations feed, similar to the one below:  
 
 <p align="center"> [[/img/curations/curations_tutorial_complete.png|height=320px|width=480]] </p>
 
@@ -116,7 +119,7 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
 }
 ```
 
->**TIP**: The `DemoCollectionViewCell` is a minimal UI set up for a `BVCurationsFeedItem` object. You can add any other UI elements you want to the view heirarchy.
+>**TIP**: The `DemoCollectionViewCell` above is a minimal UI set up for a `BVCurationsFeedItem` object. You can add any other UI elements you want to the view heirarchy.
 
 ##### Create the User Interface
 
@@ -148,14 +151,14 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
 <p align="center"> [[/img/curations/connect_cell_outlet.png]] </p>
 <br> 
 
-8) Finally, set the **Reuse Identifer** in the cell to *DemoCell**
+8) Finally, set the **Reuse Identifer** in the cell to **DemoCell**
 
 <p align="center"> [[/img/curations/cell_reuse_identifier.png]] </p>
 <br> 
 
-##### Add the `UICollectionView` to your ViewController. 
+##### Add the UICollectionView to your ViewController. 
 
-1) Presuming you created a project from scratch, open the **ViewController** secene in your `Main.storyboard` file. Then, drag and drop a `UICollectionView` object onto the View Controller.
+1) Presuming you created a project from scratch, open the **View Controller** scene in your `Main.storyboard` file. Then, drag and drop a `UICollectionView` object onto the View Controller.
 
 <p align="center"> [[/img/curations/add_collection_view.png]] </p>
 <br> 
@@ -183,9 +186,9 @@ Name the outlet `curationsCollectionView`
 
 #### Put it all together in the ViewController. 
 
-Once you have `BVCurationsCollectionView` set up and the `BVCurationsCollectionViewCell` source and .xib file ready, all you need to do is hook them up in your ViewController. The ViewController below examplifies what a very minimal configuration would look like to draw a feed from the Curations REST API and handle a tap event on an item. Since `BVCurationsCollectionView` is fundamentally configurable as a `UICollectionView` you can embed them anywhere it makes sense in your application's UX.
+Once you have `BVCurationsCollectionView` set up and the `BVCurationsCollectionViewCell` source and .xib file ready, all you need to do is hook them up in your ViewController. The ViewController below exemplifies what a very minimal configuration would look like to draw a feed from the Curations REST API and handle a tap event on an item. Since `BVCurationsCollectionView` is fundamentally configurable as a `UICollectionView` you can embed them anywhere it makes sense in your application's UX.
 
-Here's the completed `ViewController.swift` so you can see the full detail:
+The completed `ViewController.swift` so you can see the full detail. 
 
 
 ```swift
