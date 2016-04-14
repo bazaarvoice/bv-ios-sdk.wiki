@@ -88,7 +88,7 @@ Call the class **DemoCollectionViewCell** and subclass from **BVCurationsCollect
 <br> 
 
 
-2) With your `DemoCollectionViewCell.swift` subclassed from `BVCurationsCollectionViewCell.swift` file, add a UIImageView outlet called `feedImageView`.
+2) With your `DemoCollectionViewCell.swift` subclassed from `BVCurationsCollectionViewCell.swift` file, add a `UIImageView` outlet called `feedImageView`.
 
 We'll add a `didSet` override to configure the UI when the `feedItem` variable is set. 
 
@@ -112,9 +112,7 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
             self.feedImageView.sd_setImageWithURL(imageUrl)
             
         }
-        
     }
-    
 }
 ```
 
@@ -129,7 +127,7 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
 
 4) Now that you have a .xib created you need to:
 
-  * Add a `UICollectionViewCell` and set its dimensions to 250x250
+  * Add a `UICollectionViewCell` and set its **Height** and **Width** to 250
   * Delete the existing `UIView` in .xib, we do not need that.
 
 <p align="center"> [[/img/curations/add_cell_nib.png]] </p>
@@ -140,103 +138,152 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
 <p align="center"> [[/img/curations/cell_add_imageview.png]] </p>
 <br> 
 
-6) Finally, set the **Custom Class* of the .xib to be `DemoCollectionViewCell`:
+6) Now set the **Custom Class** of the .xib to be `DemoCollectionViewCell`:
 
 <p align="center"> [[/img/curations/custom_class.png]] </p>
 <br> 
 
-.........
-3) In `DemoCell.xib`, add and position your views and hook up your outlets:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCellNib.png]] </p>
-<br>  
+7) Now we have to connect the `UIImageView` outlet for the `feedImageView` from the .xib to the source file. Select the **Assistant Editor** and connect the outlet:
 
-##### Next, we want to create a `BVProductRecommendationsCollectionView`. 
-
-1) Create a `UIViewController`:  
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png]] </p>
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoViewController.png]] </p>
+<p align="center"> [[/img/curations/connect_cell_outlet.png]] </p>
 <br> 
 
-2) Add an outlet for the collection view:  
+8) Finally, set the **Reuse Identifer** in the cell to *DemoCell**
+
+<p align="center"> [[/img/curations/cell_reuse_identifier.png]] </p>
+<br> 
+
+##### Add the `UICollectionView` to your ViewController. 
+
+1) Presuming you created a project from scratch, open the **ViewController** secene in your `Main.storyboard` file. Then, drag and drop a `UICollectionView` object onto the View Controller.
+
+<p align="center"> [[/img/curations/add_collection_view.png]] </p>
+<br> 
+
+2) Now make the `UICollectionView` you just added full screen, and Pin the edges to the parent container on all 4 sides:
+
+<p align="center"> [[/img/curations/collection_view_full_screen.png]] </p>
+<br> 
+
+3) Set the **Custom Class** to `BVCurationsCollectionView`:
+
+<p align="center"> [[/img/curations/collection_view_custom_class.png]] </p>
+<br> 
+
+4) Now with the **Assistant Editor** displaying the ViewController source, connect the `BVCurationsCollectionView` to the source code:
+
+<p align="center"> [[/img/curations/collection_view_outlet.png]] </p>
+<br> 
+
+Name the outlet `curationsCollectionView`
+
+<p align="center"> [[/img/curations/collection_view_outlet_name.png]] </p>
+<br> 
+
+
+#### Put it all together in the ViewController. 
+
+Once you have `BVCurationsCollectionView` set up and the `BVCurationsCollectionViewCell` source and .xib file ready, all you need to do is hook them up in your ViewController. The ViewController below examplifies what a very minimal configuration would look like to draw a feed from the Curations REST API and handle a tap event on an item. Since `BVCurationsCollectionView` is fundamentally configurable as a `UICollectionView` you can embed them anywhere it makes sense in your application's UX.
+
+Here's the completed `ViewController.swift` so you can see the full detail:
+
+
 ```swift
-    class DemoViewController: UIViewController {  
-        @IBOutlet weak var recommendationsView : BVProductRecommendationsCollectionView!  
-    }  
-```  
+import UIKit
+import BVSDK
 
-3) Add a `UICollectionView` to your nib, and set its class to `BVProductRecommendationsCollectionView`:  
-
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNib.png]] </p>
-<br> 
-
-4) Hook up the `BVProductRecommendationsCollectionView` to its outlet, `recommendationsView`:
-
-<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNibConnection.png]] </p>
-<br> 
-
-##### Next, let's grab some product recommendations for this user:
-1) Fetch product recommendations, and store them in a variable for later use. We also want to set up our `recommendationsView` delegate and datasource, and register the nib we created earlier.
-```swift
-class DemoViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource {
+class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
     
-    @IBOutlet weak var recommendationsView : BVProductRecommendationsCollectionView!
+    @IBOutlet weak var curationsCollectionView: BVCurationsCollectionView!
     
-    var recommendations : [BVProduct] = []
-
+    var curationsFeedItems:[BVCurationsFeedItem]?
+    var feedParams : BVCurationsFeedParams?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Do any additional setup after loading the view, typically from a nib.
         
-        recommendationsView.registerNib(UINib(nibName: "DemoCell", bundle: nil), forCellWithReuseIdentifier: "DemoCellIdentifier")
+        self.curationsCollectionView.registerNib(UINib(nibName: "DemoCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: "DemoCell")
         
-        recommendationsView.delegate = self
-        recommendationsView.dataSource = self
+        self.curationsCollectionView.delegate = self;
+        self.curationsCollectionView.dataSource = self;
         
-        recommendationsView.profile = BVGetShopperProfile()
-        recommendationsView.profile.fetchProductRecommendations(20) { (profile:BVShopperProfile?, error:NSError?) -> Void in
+        let groups = ["__all__"]
+        self.feedParams = BVCurationsFeedParams(groups: groups)
+        self.feedParams?.limit = 40
+        self.feedParams?.hasPhoto = true
+        self.feedParams?.withProductData = true
+        
+        self.curationsCollectionView.loadFeedWithRequest(feedParams, completionHandler: { (feedItems) -> Void in
+            // completion
+            // closure from request returned on main thread
             
-            if error == nil {
-                self.recommendations = profile?.recommendations as! [BVProduct]
-                self.recommendationsView.reloadData()
-            }
-            else { 
-                // Handle error appropriately
-            }
+            self.curationsFeedItems = feedItems as? [BVCurationsFeedItem]
+            self.curationsCollectionView.reloadData()
             
+            }) { (error) -> Void in
+                // error
+                
+                print("ERROR: Curations feed could not be retrieved. Error: " + error.localizedDescription)
         }
     }
-}
-```
-2) Create and fill out `collectionView:numberOfItemsInSection:`:  
-```swift
-    func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return self.recommendations.count ?? 0
+    
+    override func viewWillLayoutSubviews() {
+        
+        super.viewWillLayoutSubviews()
+        
+        let layout = (curationsCollectionView.collectionViewLayout) as! UICollectionViewFlowLayout
+        layout.itemSize = CGSizeMake(curationsCollectionView.bounds.height, curationsCollectionView.bounds.height)
+        
+        layout.scrollDirection = UICollectionViewScrollDirection.Vertical
+        layout.itemSize = CGSizeMake(curationsCollectionView.bounds.width / 2, curationsCollectionView.bounds.width / 2)
+        
+        layout.minimumInteritemSpacing = 0
+        layout.minimumLineSpacing = 0
     }
-```
-3) Create a fill out `collectionView:cellForItemAtIndexPath:`:
-
->**NOTE:** The image loading is done with [`SDWebImage`](https://github.com/rs/SDWebImage).
-
-```swift
-func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
     
-    let cell = collectionView.dequeueReusableCellWithReuseIdentifier("DemoCellIdentifier", forIndexPath: indexPath) as! DemoCell
     
-    let product = recommendations[indexPath.row]
-    let imageUrl = NSURL(string: product.imageURL)
-
-    // Must set the byProduct on each cell
-    cell.bvProduct = product
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // Dispose of any resources that can be recreated.
+    }
     
-    cell.productName.text = product.productName
-    cell.rating.text = "\(product.averageRating ?? 0)"
-    cell.numReview.text = "(\(product.numReviews ?? 0) reviews)"
-    cell.productImageView?.sd_setImageWithURL(imageUrl)
+    // MARK: UICollectionViewDatasource
     
-    return cell;
+    func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        
+        return self.curationsFeedItems?.count ?? 0
+        
+    }
+    
+    func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
+        
+        let cell = collectionView.dequeueReusableCellWithReuseIdentifier("DemoCell", forIndexPath: indexPath) as! DemoCollectionViewCell
+        
+        let feedItem : BVCurationsFeedItem = self.curationsFeedItems![indexPath.row]
+        
+        cell.feedItem = feedItem;
+        
+        return cell
+    }
+    
+    // MARK: UICollectionViewDelegate
+    
+    func collectionView(collectionView: UICollectionView, didSelectItemAtIndexPath indexPath: NSIndexPath) {
+        
+        let feedItem : BVCurationsFeedItem = curationsFeedItems![indexPath.row]
+        
+        print("Selected: " + feedItem.description)
+        
+    }
 }
 ```
+
 ##### Run it!
 The app should populate the collection view with product recommendations. Some styling will be needed to look good, however :smile: 
+
+<p align="center"> [[/img/curations/final_project.png]] </p>
+<br> 
 
 ## iOS 9 considerations
 Many product images are hosted via `http` still. iOS 9 will prevent those images from loading, causing product recommendations to look bad. To allow images to load properly, see the instructions provided in [iOS 9 Considerations](iOS-9-Considerations.md).
