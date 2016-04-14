@@ -71,7 +71,7 @@ Using the UI views provided by the BVSDK provide you with all the analytics even
 
 The following example will produce a scrollable grid of a Curations feed, similar to the one below:  
 
-<p align="center"> [[/img/curations/curations_tutorial_complete.png]] </p>
+<p align="center"> ![](/img/curations/curations_tutorial_complete.png =160x240) </p>
 
 ##### First, we will create a subclass of `BVCurationsCollectionViewCell` 
  
@@ -135,7 +135,7 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
 <p align="center"> [[/img/curations/add_cell_nib.png]] </p>
 <br> 
 
-5) Now we can add in a `UIImageView` to the .xib. Set it's height and width to 250, and set the X and Y position to 0. Then using the pin tool, pin all sides to the parent container:
+5) Now we can add in a `UIImageView` to the .xib. Set its **Height** and **Width** to 250, and set the **x** and **y** position to 0. Then using the pin tool, pin all sides to the parent container:
 
 <p align="center"> [[/img/curations/cell_add_imageview.png]] </p>
 <br> 
