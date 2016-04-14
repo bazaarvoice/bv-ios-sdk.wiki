@@ -23,6 +23,8 @@ We'll use the `SDWebImage` pod to asynchronously download and cache images.
    $ pod install
    ```
 
+Then you can open the corresponding .xcworkspace file CocoaPods has created.
+
 ## Configure the Curations Module:
 
 ### Objective-C
@@ -130,7 +132,7 @@ class DemoCollectionViewCell: BVCurationsCollectionViewCell {
   * Add a `UICollectionViewCell` and set its dimensions to 250x250
   * Delete the existing `UIView` in .xib, we do not need that.
 
-<p align="center"> [[/img/curations/add_nib.png]] </p>
+<p align="center"> [[/img/curations/add_cell_nib.png]] </p>
 <br> 
 
 5) Now we can add in a `UIImageView` to the .xib. Set it's height and width to 250, and set the X and Y position to 0. Then using the pin tool, pin all sides to the parent container:
