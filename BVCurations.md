@@ -71,7 +71,7 @@ Using the UI views provided by the BVSDK provide you with all the analytics even
 
 The following example will produce a scrollable grid of a Curations feed, similar to the one below:  
 
-<p align="center"> [[/img/curations/curations_tutorial_complete.png|height=240px|width=160]] </p>
+<p align="center"> [[/img/curations/curations_tutorial_complete.png|height=320px|width=480]] </p>
 
 ##### First, we will create a subclass of `BVCurationsCollectionViewCell` 
  
@@ -92,7 +92,7 @@ Call the class **DemoCollectionViewCell** and subclass from **BVCurationsCollect
 
 We'll add a `didSet` override to configure the UI when the `feedItem` variable is set. 
 
-Your `DemoCollectionViewCell` shoudld look like this:
+Your `DemoCollectionViewCell` should look like the code sample below:
 
 ```swift
 import UIKit
