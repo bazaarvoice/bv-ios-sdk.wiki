@@ -217,7 +217,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         self.feedParams?.hasPhoto = true
         self.feedParams?.withProductData = true
         
-        self.feedCarousel.loadFeedWithRequest(feedParams!, withWidgetId: nil, completionHandler: { (feedItems) -> Void in
+        self.curationsCollectionView.loadFeedWithRequest(feedParams!, withWidgetId: nil, completionHandler: { (feedItems) -> Void in
             // completion
             // closure from request returned on main thread
             
