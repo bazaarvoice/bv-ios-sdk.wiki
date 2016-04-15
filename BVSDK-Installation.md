@@ -16,7 +16,7 @@ The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that ca
 
 ## Cocoa Pods Installation
 
->**WARNING:** Developers with Swift projects and the BVAdvertising module **MUST** install manually. The Google Mobile Ads SDK does not currently support being installed as a submodule with Cocoapods when `use_frameworks!` is in your `Podfile`. For this use case, please follow the [manual installation steps for Swift when using BVAdvertising](BVSDK-Google-Ads-Install-Workaround).
+>**WARNING:** Developers with Swift projects and the BVAdvertising module **MUST** install manually. The Google Mobile Ads SDK does not currently support being installed as a submodule with Cocoapods when `use_frameworks!` is in your `Podfile`. For more information, please refer to [Google-Ads with Swift and Dynamic Frameworks](BVSDK-Google-Ads-Install-Workaround).
 
 The simplest way to add the BVSDK to your project is through [CocoaPods](http://cocoapods.org). If you do not have CocoaPods installed you can follow the [Cocoapods Installation Instructions](https://cocoapods.org/#install).
 
