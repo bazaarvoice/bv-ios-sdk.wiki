@@ -70,29 +70,25 @@ You can install the SDK by cloning or downloding this library and adding the sou
  BVSDK uses a couple external libraries, that need to be installed alongside BVSDK. This step is only required for BVAdvertising and/or BVRecommendationsUI modules.
 	* **BVAdvertising** -- Requires installation of the Google Ads SDK Framework. Please refer to the manual installation instructions on the [Google Developers](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start) site.
 
-	* **BVRecommendationsUI** -- Requires installation of [SDWebImage](https://github.com/rs/SDWebImage), [HCSStarRatingView](https://github.com/hsousa/HCSStarRatingView) and [SVProgressHUD](https://github.com/TransitApp/SVProgressHUD) open source add-ins from github.
-
 1. Great! The SDK is included in your project. You can now add the required imports to your Objective-C or Swift project.
 
 ## Add Required Imports
 
-The imports for header files will differ depending on whether your project is Objective-C or Swift+Objective-C bridging header, or a Swift project using dynamic frameworks. The samples below provide you a sample of the fully installed BVSDK. However, you only need to include the headers that map to the modules you installed.
+The imports for header files will differ depending on whether your project is Objective-C or Swift+Objective-C bridging header, or a Swift project using dynamic frameworks. The samples below provide you a sample of the fully installed BVSDK. However, you only need to include the headers that map to the modules you installed.  If you are using an Objective-C briding hearder in your Swift project please refer to [Apple's documentation on the process](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-ID126).
 
 ### Objective-C or Objective-C-Bridging-Header
 
 ```objective-c
 // Import BVSDK.h for all modules, including BVConversations
-#import <BVSDK/BVSDK.h>
+#import "BVSDK.h"
 // Import BVAdvertising.h when using BVAdvertising
-#import <BVSDK/BVAdvertising.h>
+#import "BVAdvertising.h"
 // Import BVConversations.h when using BVConversations
-#import <BVSDK/BVConversations.h>
+#import "BVConversations.h"
 // Import BVRecommendations.h when using BVRecommendations
-#import <BVSDK/BVRecommendations.h>
-// Import BVRecommendationsUI.h when using BVRecommendationsUI
-#import <BVSDK/BVRecommendationsUI.h>
+#import ""BVRecommendations.h"
 // Import BVCurations.h when using BVCurations
-#import <BVSDK/BVCurations.h>
+#import "BVCurations.h" 
 ```
 
 ### Swift project using dynamic frameworks

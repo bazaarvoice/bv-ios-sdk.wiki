@@ -17,7 +17,6 @@ Also, you can check out the product recommendations example app under `/Example/
     pod 'BVSDK/BVRecommendations'
     ```
 
-
   > **TIP**: If using Swift, make sure to add the `use_frameworks!` line to your Podfile! This alleviates the need to add an Objective-C bridging header. If you are using an Objective-C briding hearder in your Swift project please refer to [Apple's documentation on the process](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-ID126).
 
 1. Install the BVSDK with:
