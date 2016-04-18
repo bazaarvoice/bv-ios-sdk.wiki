@@ -93,6 +93,8 @@ The imports for header files will differ depending on whether your project is Ob
 
 ### Swift project using dynamic frameworks
 
+> Note: this is not necessary for Swift project that include the SDK via the Objective-C Bridging Header.  
+
 For Swift compilation, you will need to add only one import to *each `.swift`* file that references the BVSDK:
 
 ```swift
