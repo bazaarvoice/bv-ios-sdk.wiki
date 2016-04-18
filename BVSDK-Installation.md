@@ -3,7 +3,7 @@
 The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that can be installed. 
 
 * **Product Recommendations** ("BVRecommendations" and "BVRecommendationsUI") - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
-* **Targeted Advertising** ("BVAdvertising") - Provides access to highly targeted advertising, powered by Google Mobile Ads.
+* **Targeted Advertising** ("BVAdvertising") - Provides access to highly targeted advertising, used in conjunction with Google Mobile Ads.
 * **Conversations** ("BVConversations") - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 
 # Installation
@@ -15,8 +15,6 @@ The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that ca
 
 
 ## Cocoa Pods Installation
-
->**WARNING:** Developers with Swift projects and the BVAdvertising module **MUST** install manually. The Google Mobile Ads SDK does not currently support being installed as a submodule with Cocoapods when `use_frameworks!` is in your `Podfile`. For more information, please refer to [Google-Ads with Swift and Dynamic Frameworks](BVSDK-Google-Ads-Install-Workaround).
 
 The simplest way to add the BVSDK to your project is through [CocoaPods](http://cocoapods.org). If you do not have CocoaPods installed you can follow the [Cocoapods Installation Instructions](https://cocoapods.org/#install).
 
@@ -98,9 +96,3 @@ For Swift compilation, you will need to add only one import to *each `.swift`* f
 ```swift
 import BVSDK
 ```
-
-### A note on Swift and Dynamic Frameworks
-
-Google's Mobile Advertising SDK does not support the use of dynamic frameworks. If you try to install the Google Mobild Ads SDK via your `Podfile` and use `use_frameworks!` in your `Podfile`, you will not be able to link. This is because Swift does not support static frameworks.
-
-You can workaround this issue by downloading and installing the [Google Mobile SDK manually](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start#manually_using_the_sdk_download).
