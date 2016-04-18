@@ -1,8 +1,8 @@
 ## Summary
 
-The BVAdvertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising is architected so that you can use all aspects of the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start) easily, with Bazaarvoice's shopper segment functionality built in.
+The BVAdvertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising module is architected so that you can implement the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start), and pair it with Bazaarvoice's shopper segment functionality easily.  
 
->**NOTE:** iOS 9 introduced **App Transport Security**, which may negatively affect BVAdvertising. Please see [[iOS-9-Considerations]] for more details.  
+Contact Bazaarvoice about setting up targeted ads in DFP, and to get your `apiKeyShopperAdvertising ` (required below) and DFP `adUnitId`'s.  
 
 ### Install BVAdvertising: 
 Simply add the following lines to your Podfile (if not already there):
@@ -31,16 +31,14 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 [BVSDKManager sharedManager].staging = YES; // set to NO for production!
 [BVSDKManager sharedManager].clientId = @"YOUR_CLIENT_ID";
 [BVSDKManager sharedManager].apiKeyShopperAdvertising = @"YOUR_API_KEY";
-[[BVSDKManager sharedManager] setLogLevel:BVLogLevelError]; // Default is BVLogLevelError
 ```
 
 **Swift**
 
-Add the following to your Objective-C bridging header:
+Import the SDK wherever needed:
 
-```objective-c
-#import <BVSDK/BVSDK.h>
-#import <BVSDK/BVAdvertising.h>
+```swift
+import BVSDK
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -49,7 +47,6 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 BVSDKManager.sharedManager().staging = true // Set to false for production!
 BVSDKManager.sharedManager().cliendId = "YOUR_CLIENT_ID"
 BVSDKManager.sharedManager().apiKeyShopperAdvertising = "YOUR_API_KEY"
-BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
 ```
 
 ---
@@ -65,52 +62,28 @@ Once a user is authenticated inside your user login workflow, set user informati
 If you don't have an authorization token set up yet, please refer to the example in [User Authentication Token](BVSDK-UserAuthentication)
 
 ---
-## Google Mobile Ads
-Google Mobile Ads SDK is included within this sdk. BVAdvertising subclasses Google's various classes to provide correct user personalization, while still leaving all of Google Mobile Ads SDK power in your hands.  
-Full details on implementing Google Mobile Ads in iOS can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start).
-### Targeted Ads
-Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. Replace the `adUnitId`'s below with the `adUnitId` provided to you.
+## Implementation  
+Users of this SDK are asked to implement ads using [DFP's SDK for iOS](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start). Contact Bazaarvoice about serving ads in your app to get everything properly set up in DFP. Once ads are implemented, continue on below:
 
-##### Serving Native Ads with BVAdvertising
-See [DFP's documentation on implementing native ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/native) which explains the entire process in detail. It is very important to follow DFP's implementation guide to properly implement native ads.  
-During implementation, use `BVTargetedAdLoader` and `BVTargetedRequest` instead of using `GADAdLoader` and `DFPRequest`.  
-
-A working example is provided in the example project (`NativeDemoViewController.m`) and summarized below:
-
+Adding targeting data to your advertisements is simple. For every `DFPRequest` that you use, set the `customTargeting` property as follows:
 ```objective-c
-#import <BVSDK/BVAdvertising.h>
-// . . .
-@interface NativeDemoViewController()<GADNativeContentAdLoaderDelegate>
-// . . .
-@property BVTargetedAdLoader* adLoader;
-// . . .
-self.adLoader = [[BVTargetedAdLoader alloc]
-                    initWithAdUnitID:@"/6499/example/native" //Test adUnitId. Replace with your targeted adUnitId.
-                    rootViewController:self
-                    adTypes:@[ kGADAdLoaderAdTypeNativeContent ] 
-                    options:nil];
-        /* possibly any combination of : kGADAdLoaderAdTypeNativeContent, kGADAdLoaderAdTypeNativeCustomTemplate, kGADAdLoaderAdTypeNativeAppInstall */
-    
-    [self.adLoader setDelegate:self];
-    BVTargetedRequest* request = [self.adLoader getTargetedRequest];
-    [self.adLoader loadRequest:request];
-// . . .
-#pragma mark - GADNativeContentAdLoaderDelegate
-- (void)adLoader:(GADAdLoader *)adLoader didReceiveNativeContentAd:(GADNativeContentAd *)nativeContentAd {
-    [self showAd:nativeContentAd];
-}
-```
-##### Serving Banner Ads with BVAdvertising
-See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start#your_first_banner_request) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
-During implementation, use `BVTargetedBannerView` instead of using `DFPBannerView`.  
+...
+DFPRequest *request = [DFPRequest request];
+request.customTargeting = [[BVSDKManager sharedManager] getCustomTargeting];
+...
+```  
+This sends along necessary information to DFP to properly target ads for that user.
 
-A working example is provided in the example project (`BannerDemoViewController.m`).
+#### Upgrading from old versions of BVSDK
+Previously, DFP's SDK was included with the BVSDK, and users were asked to use special subclasses, like using `BVTargetedRequest` instead of `DFPRequest`. However, we've simplified this process greatly.  
+Now, users of Bazaarvoice Advertising are asked to implement DFP ads on their own, following their [excellent documentation](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start).  
+After ads are implemented and working well, adding in targeting information is a one-line change, described above.  
 
-##### Serving Interstitial Ads with BVAdvertising
-See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
-During implementation, use `BVTargetingInterstitial` instead of using `DFPInterstitial`.  
-
-A working example is provided in the example project (`InterstitialDemo.m`).
+Specifically, once you upgrade your BVSDK installation:  
+* Change `BVTargetedAdLoader` to `GADAdLoader`  
+* Change `BVTargetedRequest` to `DFPRequest`  
+* Change `BVTargetedInterstitial` to `DFPInterstitial`
+* Change `BVTargetedBannerView` to `DFPBannerView`  
 
 ---
 ### Contextual Interests
