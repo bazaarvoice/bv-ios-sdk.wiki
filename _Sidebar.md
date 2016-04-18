@@ -1,6 +1,5 @@
 * [Home](./Home)
 * [Installation](./BVSDK-Installation)
-  * [Swift and BVAdvertising](./BVSDK-Google-Ads-Install-Workaround)
 * [Module Configuration](./BVSDK-Module-Configuration)
   * [Advertising](./BVAdvertising)
   * [Conversations](./BVConversations)
