@@ -46,9 +46,11 @@ When you have configured your `Podfile`, simply run `pod install` from your proj
 
 Great! The SDK is included in your project. You can now add the required imports to your Objective-C or Swift project.
 
+---
 ### Manual Installation
 
-You can install the SDK by cloning or downloding this library and adding the source files to your project: 
+Please note that manual installation is not recommended, due to difficulty of dependencies and upgrading SDK versions.  
+However, if needed, you can install the SDK by cloning or downloding this library and adding the source files to your project: 
  
 1. Clone this repo, or download it with the "download zip" button:    
  [![Download from master](http://i.imgur.com/q3HUYCY.png|height=30px)](https://github.com/bazaarvoice/bv-ios-sdk/archive/master.zip)
@@ -84,7 +86,7 @@ The imports for header files will differ depending on whether your project is Ob
 // Import BVConversations.h when using BVConversations
 #import "BVConversations.h"
 // Import BVRecommendations.h when using BVRecommendations
-#import ""BVRecommendations.h"
+#import "BVRecommendations.h"
 // Import BVCurations.h when using BVCurations
 #import "BVCurations.h" 
 ```
