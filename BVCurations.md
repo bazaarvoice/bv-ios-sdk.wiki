@@ -66,11 +66,11 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 
 The **BVCurations** module provides a `BVCurationsCollectionView` which hosts the display data from the Curations REST API. In general all you need to to is subclass a `BVCurationsCollectionViewCell` with your own implementation and .xib and then add the content to the `BVCurationsCollectionView` via the `UICollectionViewDataSource` protocol messages like you would any UICollectionView type.
 
-Using the UI views provided by the BVSDK provide you with all the analytics events necessary for calculating end-user interactions and ROI reporting. Also, because of the flexibility that UICollectionView provides, you can build your display your feed any any grid and flow style you like.
+Using the UI views provided by the BVSDK provide you with all the analytics events necessary for calculating end-user interactions and ROI reporting. Also, because of the flexibility that UICollectionView provides, you can build and display your feed in any grid and flow style you like.
 
 ### Example Usage
 
->**NOTE:** This following code samples are in Swift 2.0. This demo presumes you have an empty `ViewController.swift` file and the BVCurations module successfully installed an initialized as described above.
+>**NOTE:** The following code samples are in Swift 2.0. This demo presumes you have an empty `ViewController.swift` file and the BVCurations module successfully installed and initialized as described above.
 
 The following example will produce a scrollable grid with a Curations feed, similar to the one below:  
 
