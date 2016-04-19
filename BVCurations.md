@@ -200,7 +200,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var curationsCollectionView: BVCurationsCollectionView!
     
     var curationsFeedItems:[BVCurationsFeedItem]?
-    var feedParams : BVCurationsFeedParams?
+    var feedParams : BVCurationsFeedRequest?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -212,7 +212,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         self.curationsCollectionView.dataSource = self;
         
         let groups = ["__all__"]
-        self.feedParams = BVCurationsFeedParams(groups: groups)
+        self.feedParams = BVCurationsFeedRequest(groups: groups)
         self.feedParams?.limit = 40
         self.feedParams?.hasPhoto = true
         self.feedParams?.withProductData = true
