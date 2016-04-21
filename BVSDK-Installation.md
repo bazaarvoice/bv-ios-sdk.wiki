@@ -2,7 +2,7 @@
 
 The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that can be installed. 
 
-* **Product Recommendations** ("BVRecommendations" and "BVRecommendationsUI") - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
+* **Product Recommendations** ("BVRecommendations") - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
 * **Targeted Advertising** ("BVAdvertising") - Provides access to highly targeted advertising, used in conjunction with Google Mobile Ads.
 * **Conversations** ("BVConversations") - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 
@@ -28,15 +28,11 @@ A complete `Podfile` that installs all the BVSDK modules is shown below. Only in
 
 target 'YOUR_TARGET_NAME' do
    # Default install: Installs BVConversations and core modules.
-   pod "BVSDK"
-   # Default install: Installs BVConversations and core modules.
    pod "BVSDK/BVConversations"
    # Installs BVAdvertising and core modules.
    pod "BVSDK/BVAdvertising"
    # Installs BVRecommendations Shopper Advertising API and core modules.
    pod "BVSDK/BVRecommendations"
-   # Installs BVRecommendations and BVRecommendationsUI plus core modules.
-   pod "BVSDK/BVRecommendationsUI"
     # Installs BVCurations and core modules.
    pod "BVSDK/BVCurations"
 end
