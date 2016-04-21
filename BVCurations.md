@@ -5,23 +5,23 @@
 The Curations module provides a fully customizable UICollectionView you can easily add to your iOS project. Installation and configuration instructions are given below. Or, if you just want to dig into the code, see the Curations example project under `/Example/Curations`. 
 
 ## Install the SDK
-1. Add the following line to your `Podfile`:
+Add the following line to your `Podfile`:
 
-    ```ruby
-    pod 'BVSDK'
-    pod 'BVSDK/BVCurations'
-    pod 'SDWebImage'
-    ```
+```ruby
+pod 'BVSDK'
+pod 'BVSDK/BVCurations'
+pod 'SDWebImage'
+```
 
 We'll use the `SDWebImage` pod to asynchronously download and cache images.
 
   > **TIP**: If using Swift, make sure to add the `use_frameworks!` line to your Podfile! This alleviates the need to add an Objective-C bridging header. If you are using an Objective-C briding hearder in your Swift project please refer to [Apple's documentation on the process](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-ID126).
 
-1. Install the BVSDK with:
+Install the BVSDK with:
 
-   ```ruby
-   $ pod install
-   ```
+```ruby
+$ pod install
+```
 
 Then you can open the corresponding `.xcworkspace` file CocoaPods has created.
 
@@ -38,10 +38,9 @@ Include the following headers in your project:
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```objective-c
-	[[BVSDKManager sharedManager] setApiKeyCurations:@"YOUR_API_KEY"];
-    [[BVSDKManager sharedManager] setClientId:@"YOUR_CLIENT_ID"];
-    [[BVSDKManager sharedManager] setStaging:YES];  // Set to NO for production!
-    [[BVSDKManager sharedManager] setLogLevel:BVLogLevelError];
+[[BVSDKManager sharedManager] setClientId:@"YOUR_CLIENT_ID"];
+[[BVSDKManager sharedManager] setApiKeyCurations:@"YOUR_API_KEY"];
+[[BVSDKManager sharedManager] setStaging:YES];  // Set to NO for production!
 ```
 
 ### Swift
@@ -55,16 +54,14 @@ import BVSDK
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function. Make sure to add your own API key and client ID!
 
 ```swift
-  let mgr = BVSDKManager.sharedManager()
-  mgr.setLogLevel(BVLogLevel.Error) // Set to Verbose to view all the API calls. Make sure to set to Error for release!
-  mgr.staging = true;  // Set to false for release!
-  mgr.apiKeyCurations = "YOUR_API_KEY"
-  mgr.clientId = "YOUR_CLIENT_ID"
+BVSDKManager.sharedManager().clientId = "YOUR_CLIENT_ID"
+BVSDKManager.sharedManager().apiKeyCurations = "YOUR_API_KEY"
+BVSDKManager.sharedManager().staging = true;  // Set to false for release!
 ```
 
 ## Add the Curations User Interface
 
-The **BVCurations** module provides a `BVCurationsCollectionView` which hosts the display data from the Curations REST API. In general all you need to to is subclass a `BVCurationsCollectionViewCell` with your own implementation and .xib and then add the content to the `BVCurationsCollectionView` via the `UICollectionViewDataSource` protocol messages like you would any UICollectionView type.
+The **BVCurations** module provides a `BVCurationsCollectionView` which hosts the display data from the Curations REST API. In general all you need to do is subclass a `BVCurationsCollectionViewCell` with your own implementation and .xib and then add the content to the `BVCurationsCollectionView` via the `UICollectionViewDataSource` protocol messages like you would any UICollectionView type.
 
 Using the UI views provided by the BVSDK provide you with all the analytics events necessary for calculating end-user interactions and ROI reporting. Also, because of the flexibility that UICollectionView provides, you can build and display your feed in any grid and flow style you like.
 
