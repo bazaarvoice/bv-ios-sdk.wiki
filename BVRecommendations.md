@@ -70,38 +70,76 @@ Once a user is authenticated inside your user login workflow, set user informati
 
 If you don't have an authorization token set up yet, please refer to the example in [User Authentication Token](BVSDK-UserAuthentication)
 
-## Use the BVGetShopperProfile API
+## Get and display product recommendations
+Getting recommendations is handled by the SDK. Displaying them is left to the user, to allow full view customization.  
+Getting recommendations is easy:  
+1) Create a recommendations container view, to show one or more product recommendations in. You can use `BVProductRecommendationsCollectionView`, `BVProductRecommendationsTableView`, or `BVProductRecommendationsContainer`.  
 
-At this point you should be able to fetch a shopper profile with product recommendations. Results will be present in a BVShopperProfile model object. 
-
-Here's an example of utilizing the recommendations API:
-
-**Objective-C**
-
-```objective-c
-	BVGetShopperProfile *recs = [[BVGetShopperProfile alloc] init];
-  
-    [recs fetchProductRecommendations:50 withInterest:nil withCompletionHandler:^(BVShopperProfile * _Nullable profile, NSError * _Nullable error) {
-        // completion
-        if (!error && profile){
-            // success, we now have the shopper profile recommendations.
-        } else {
-            // handle error
-        }
-    }];
-```
-
-**Swift**
-
+2) Load the recommendations by creating a `BVRecommendationsRequest` object, and calling `loadRequest` on your container view.
 ```swift
-	let shopperProfileAPI : BVGetShopperProfile = BVGetShopperProfile()
+let request = BVRecommendationsRequest(limit: 20)
+self.carouselView.loadRequest(request, completionHandler: { (recommendations:[BVProduct]) in
+    
+    self.recommendations = recommendations
+    self.carouselView.reloadData()
+    
+}) { (error:NSError) in
+    
+    // handle error case
+    
+}
+```
+3) Display the recommendations. A `BVRecommendationsCollectionView` is used below, showing the delegates and datasources, as well as displaying with our custom cell (subclassed from `BVRecommendationsCollectionViewCell`:
+```swift
+import UIKit
+import BVSDK
+
+class DemoCarouselViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
+    
+    var recommendations:[BVProduct]?
+    @IBOutlet weak var carouselView : BVProductRecommendationsCollectionView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
         
-    shopperProfileAPI.fetchProductRecommendations(25, withInterest: nil) { (profile, error) -> Void in
-        // Competion
-        if profile != nil && error == nil {
-            print("shopper profile: \(profile)")
-        } else {
-            print("error: \(error?.localizedDescription)")
+        carouselView.dataSource = self
+        carouselView.delegate = self
+        
+        carouselView.registerNib(UINib(nibName: "DemoCarouselCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: "DemoCarouselCollectionViewCell")
+        
+        self.loadRecommendations()
+
+    }
+    
+    func loadRecommendations() {
+        
+        let request = BVRecommendationsRequest(limit: 20)
+        self.carouselView.loadRequest(request, completionHandler: { (recommendations:[BVProduct]) in
+
+            self.recommendations = recommendations
+            self.carouselView.reloadData()
+
+        }) { (error:NSError) in
+            // handle error case   
         }
     }
+    
+    func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return self.recommendations?.count ?? 0
+    }
+    
+    func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
+        
+        let cell = collectionView.dequeueReusableCellWithReuseIdentifier("DemoCarouselCollectionViewCell", forIndexPath: indexPath) as! DemoCarouselCollectionViewCell
+        
+        cell.bvProduct = self.recommendations![indexPath.row]
+        
+        return cell   
+    }
+}
 ```
+---
+Similarly, `BVProductRecommendationsTableView` allows you to display product recommendations in a UITableView.  
+`BVProductRecommendationsContainer` is also available, to fit obscure display needs. For example, a non-scrolling list of  3 product recommendations can be displayed by:  
+* Creating a `BVProductRecommendationContainer` view and add it to your view controller
+* Creating 3 `BVProductRecommendationsView` objects and add them to your container view
