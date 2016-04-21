@@ -39,28 +39,25 @@ Include the following headers in your project:
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```objective-c
-[BVSDKManager sharedManager].staging = YES; // set to NO for production!
 [BVSDKManager sharedManager].clientId = @"YOUR_CLIENT_ID";
 [BVSDKManager sharedManager].apiKeyShopperAdvertising = @"YOUR_API_KEY";
-[[BVSDKManager sharedManager] setLogLevel:BVLogLevelError]; // Default is BVLogLevelError
+[BVSDKManager sharedManager].staging = YES; // set to NO for production!
 ```
 
 ### Swift
 
-Add the following to your Objective-C Bridging Header:
+> Note: this is not necessary for Swift project that include the SDK via the Objective-C Bridging Header.  
 
-```objective-c
-#include <BVSDK/BVSDK.h>
-#include <BVSDK/BVRecommendations.h> // Optional only if you are using the BVRecommendationsUI SDK module
+```swift
+import BVSDK
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
 
 ```swift
-BVSDKManager.sharedManager().staging = true // Set to false for production!
 BVSDKManager.sharedManager().clientId = "YOUR_CLIENT_ID"
 BVSDKManager.sharedManager().apiKeyShopperAdvertising = "YOUR_API_KEY"
-BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
+BVSDKManager.sharedManager().staging = true // Set to false for production!
 ```
 
 ### Set User Information
