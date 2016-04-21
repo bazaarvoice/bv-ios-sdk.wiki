@@ -70,76 +70,141 @@ Once a user is authenticated inside your user login workflow, set user informati
 
 If you don't have an authorization token set up yet, please refer to the example in [User Authentication Token](BVSDK-UserAuthentication)
 
-## Get and display product recommendations
-Getting recommendations is handled by the SDK. Displaying them is left to the user, to allow full view customization.  
-Getting recommendations is easy:  
-1) Create a recommendations container view, to show one or more product recommendations in. You can use `BVProductRecommendationsCollectionView`, `BVProductRecommendationsTableView`, or `BVProductRecommendationsContainer`.  
+## Add the Recommendations User Interface
 
-2) Load the recommendations by creating a `BVRecommendationsRequest` object, and calling `loadRequest` on your container view.
+Product Recommendations are simply views presented to users. They're shown using the same classes you already use in your storyboards, and can be formatted to match your app's visual design. When a set of product recommendations load, your app will receive an array of `BVProduct` objects that contains its assets, and the app (rather than the SDK) is then responsible for displaying each `BVProduct` object.
+
+### Built-in views
+
+BVSDK provides the following view containers to show multiple product recommendations:  
+* `BVProductRecommendationsCollectionView`  
+* `BVProductRecommendationsTableView`  
+* `BVProductRecommendationsContainer`  
+
+These classes should be used as the base view for the container you show your product recommendations in.  
+BVSDK also provides the following view objects to show a single product recommendation:  
+* `BVRecommendationCollectionViewCell`  
+* `BVRecommendationTableViewCell`  
+* `BVProductRecommendationView`  
+
+Similarly, these classes should be used as the base class of the view you show the product recommendation in.  
+
+### Example usage
+
+>**NOTE:** This following code samples are in Swift 2.0.
+
+Let's run through an example implementation of `BVProductRecommendationsCollectionView`. Following this example will produce a scrollable view of product recommendations, as shown below:  
+
+<p align="center"> [[/img/recs_ui_tutorial/carousel.gif|height=180px]] </p>
+<br>  
+
+##### First, we create a `BVRecommendationCollectionViewCell`  
+1) Create a collectionViewCell:  
+<p align="center"> [[img/recs_ui_tutorial/customizable_carousel/NewFile.png|height=380px]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCell.png|height=380px]] </p>
+<br>  
+
+2) Set its superclass as `BVRecommendationCollectionViewCell` in the `DemoCell.swift` file, and add appropriate view outlets:  
 ```swift
-let request = BVRecommendationsRequest(limit: 20)
-self.carouselView.loadRequest(request, completionHandler: { (recommendations:[BVProduct]) in
-    
-    self.recommendations = recommendations
-    self.carouselView.reloadData()
-    
-}) { (error:NSError) in
-    
-    // handle error case
-    
+class DemoCell: BVRecommendationCollectionViewCell {
+
+    @IBOutlet weak var productName : UILabel!
+    @IBOutlet weak var price : UILabel!
+    @IBOutlet weak var numReview : UILabel!
+    @IBOutlet weak var rating : UILabel!
+    @IBOutlet weak var productImageView : UIImageView!
+    @IBOutlet weak var starRating : HCSStarRatingView!
+
 }
 ```
-3) Display the recommendations. A `BVRecommendationsCollectionView` is used below, showing the delegates and datasources, as well as displaying with our custom cell (subclassed from `BVRecommendationsCollectionViewCell`:
-```swift
-import UIKit
-import BVSDK
 
-class DemoCarouselViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
+>**TIP**: The `DemoCell` outlets above are suggestions for how to build a custom cell. These outlets map efficiently to each `BVProduct` data object. However, these outlets are not required and you can configure your cell any way you like!
+
+3) In `DemoCell.xib`, add and position your views and hook up your outlets:  
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoCellNib.png]] </p>
+<br>  
+
+##### Next, we want to create a `BVProductRecommendationsCollectionView`. 
+
+1) Create a `UIViewController`:  
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/NewFile.png|height=400px]] </p>
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/DemoViewController.png|height=400px]] </p>
+<br> 
+
+2) Add an outlet for the collection view:  
+```swift
+class DemoViewController: UIViewController {  
+    @IBOutlet weak var recommendationsView : BVProductRecommendationsCollectionView!  
+}  
+```  
+
+3) Add a `UICollectionView` to your nib, and set its class to `BVProductRecommendationsCollectionView`:  
+
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNib.png|height=320px]] </p>
+<br> 
+
+4) Hook up the `BVProductRecommendationsCollectionView` to its outlet, `recommendationsView`:
+
+<p align="center"> [[/img/recs_ui_tutorial/customizable_carousel/ViewControllerNibConnection.png|height=490px]] </p>
+<br> 
+
+##### Next, let's grab some product recommendations for this user:
+1) Fetch product recommendations, and store them in a variable for later use. We also want to set up our `recommendationsView` delegate and datasource, and register the nib we created earlier.
+```swift
+class DemoViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource {
     
-    var recommendations:[BVProduct]?
-    @IBOutlet weak var carouselView : BVProductRecommendationsCollectionView!
-    
+    @IBOutlet weak var recommendationsView : BVProductRecommendationsCollectionView!
+    var recommendations : [BVProduct] = []
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        carouselView.dataSource = self
-        carouselView.delegate = self
+        recommendationsView.registerNib(UINib(nibName: "DemoCell", bundle: nil), forCellWithReuseIdentifier: "DemoCellIdentifier")
         
-        carouselView.registerNib(UINib(nibName: "DemoCarouselCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: "DemoCarouselCollectionViewCell")
-        
-        self.loadRecommendations()
+        self.recommendationsView.delegate = self
+        self.recommendationsView.dataSource = self
 
-    }
-    
-    func loadRecommendations() {
-        
         let request = BVRecommendationsRequest(limit: 20)
-        self.carouselView.loadRequest(request, completionHandler: { (recommendations:[BVProduct]) in
-
+        self.recommendationsView.loadRequest(request, completionHandler: { (recommendations:[BVProduct]) in
+            
             self.recommendations = recommendations
-            self.carouselView.reloadData()
-
+            self.recommendationsView.reloadData()
+            
         }) { (error:NSError) in
-            // handle error case   
+            // handle error case
         }
-    }
-    
-    func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return self.recommendations?.count ?? 0
-    }
-    
-    func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
-        
-        let cell = collectionView.dequeueReusableCellWithReuseIdentifier("DemoCarouselCollectionViewCell", forIndexPath: indexPath) as! DemoCarouselCollectionViewCell
-        
-        cell.bvProduct = self.recommendations![indexPath.row]
-        
-        return cell   
+
     }
 }
 ```
----
-Similarly, `BVProductRecommendationsTableView` allows you to display product recommendations in a UITableView.  
-`BVProductRecommendationsContainer` is also available, to fit obscure display needs. For example, a non-scrolling list of  3 product recommendations can be displayed by:  
-* Creating a `BVProductRecommendationContainer` view and add it to your view controller
-* Creating 3 `BVProductRecommendationsView` objects and add them to your container view
+2) Create and fill out `collectionView:numberOfItemsInSection:`:  
+```swift
+func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+    return self.recommendations.count ?? 0
+}
+```
+3) Create a fill out `collectionView:cellForItemAtIndexPath:`:
+
+>**NOTE:** The image loading is done with [`SDWebImage`](https://github.com/rs/SDWebImage).
+
+```swift
+func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
+    
+    let cell = collectionView.dequeueReusableCellWithReuseIdentifier("DemoCellIdentifier", forIndexPath: indexPath) as! DemoCell
+    
+    let product = recommendations[indexPath.row]
+    let imageUrl = NSURL(string: product.imageURL)
+
+    // Must set the bvProduct on each cell
+    cell.bvProduct = product
+    
+    cell.productName.text = product.productName
+    cell.rating.text = "\(product.averageRating ?? 0)"
+    cell.numReview.text = "(\(product.numReviews ?? 0) reviews)"
+    cell.productImageView?.sd_setImageWithURL(imageUrl)
+    
+    return cell;
+}
+```
+##### Run it!
+The app should populate the collection view with product recommendations. Some styling will be needed to look good, however :smile: 
