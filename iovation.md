@@ -2,19 +2,15 @@
 
 Bazaarvoice has partenered with iovation, an industry leader in device reputation technology, to ensure authenticity of user generated content. The Bazaarvoice native mobile SDKs for Android and iOS support the ability to include the iovation fingerprint along with Conversations API requests using the `BVPost` request object. 
 
-Please contact your Bazaarvoice support representative to request an evaluation of the iovation integration. Further tehcnical information can be found on the (Bazaarvoice developer portal)[https://developer.bazaarvoice.com/apis/conversations/tutorials/device_fingerprinting].
+Please contact your Bazaarvoice support representative to request an evaluation of the iovation integration. Further tehcnical information can be found on the [Bazaarvoice developer portal](https://developer.bazaarvoice.com/apis/conversations/tutorials/device_fingerprinting).
 
 ### iOS Integration
 
 Once you have the `iovation.framework` integrated into your project and the `DevicePrint` is started, the integration is very simple. For any `BVPost` request object created, simply add these lines:
 
-**Objective-C**
-
 ``` objective-c
 BVPost *request = [[BVPost alloc] initWithType:POST_TYPE];
-...
-NSString *blackbox = [DevicePrint blackbox];
-request.fingerPrint = blackbox;
+request.fingerPrint = [DevicePrint blackbox];
 ...
 ```
 
