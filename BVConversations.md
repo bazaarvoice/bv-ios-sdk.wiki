@@ -1,6 +1,6 @@
 ## Summary
 
-This page describes how to get the BVSDK up and running, and how to use the Conversations API in your app.
+BVConversations is an easy to use wrapper around the [Conversations API](https://developer.bazaarvoice.com/apis/conversations/).
 
 ## Contents
 
@@ -30,10 +30,6 @@ This page describes how to get the BVSDK up and running, and how to use the Conv
    $ open ConversationsTutorial.xcworkspace
    ```
 
-   Your XCode project should look like this:
-
-   [[/img/conv_tut_project_created.png|width=510px]]
-
 ## Initialize the BVSDK
 
 ### Objective-C
@@ -50,15 +46,13 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 [BVSDKManager sharedManager].staging = YES; // set to NO for production!
 [BVSDKManager sharedManager].clientId = @"YOUR_CLIENT_ID";
 [BVSDKManager sharedManager].apiKeyConversations = @"YOUR_CONVERSATIONS_API_KEY";
-[[BVSDKManager sharedManager] setLogLevel:BVLogLevelError]; // Default is BVLogLevelError
 ```
 
 ### Swift
+> Note: this is not necessary for Swift project that include the SDK via the Objective-C Bridging Header.  
 
-Add the following to your Objective-C Bridging Header:
-
-```objective-c
-#include <BVSDK/BVSDK.h>
+```swift
+import BVSDK
 ```
 
 Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
@@ -67,7 +61,6 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 BVSDKManager.sharedManager().staging = true  // Set to false for production!
 BVSDKManager.sharedManager().clientId = "YOUR_CLIENT_ID"
 BVSDKManager.sharedManager().apiKeyConversations = "YOUR_CONVERSATIONS_API_KEY"
-BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
 ```
 
 
@@ -114,4 +107,6 @@ AnyObject!) {
 
 1. **Next steps**
 
-	In order the get more familiar with the Conversations module APIs, you should become familiar with the `BVGet` and `BVPost` classes which are used to construt all the Conversations API calls. All explore the [Examples](BVSDK-Examples) in the `Examples/` folder of the SDK from this repository.
+Referencing the [Conversations API](https://developer.bazaarvoice.com/apis/conversations/) is crucial to getting and submitting data to Bazaarvoice correctly.   
+
+In order the get more familiar with the Conversations module APIs, you should become familiar with the `BVGet` and `BVPost` classes which are used to construct all the Conversations API calls. All explore the [Examples](BVSDK-Examples) in the `Examples/` folder of the SDK from this repository.
