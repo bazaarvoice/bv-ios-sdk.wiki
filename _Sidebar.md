@@ -6,7 +6,6 @@
     * [Authenticity - iovation](./iovation)
   * [Curations](./BVCurations)
   * [Recommendations](./BVRecommendations) (BETA!)
-  * [Recommendations UI](./BVRecommendationsUI) (BETA!)
 * [BV Pixel](./BVSDK-BVPixel)
 * [User Authentication Token](./BVSDK-UserAuthentication)
 * [iOS 9 Considerations](./iOS-9-Considerations)
