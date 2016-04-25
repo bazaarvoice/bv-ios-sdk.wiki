@@ -3,7 +3,7 @@ This page describes how you can build display your custom Curations content in a
 ## Pre-requisites
 
  * This walkthrough presumes you have created a new **Single View Application** from XCode (**File > New > Project**)
- * For simplicity, you should install using CocoaPods following the steps in [Curaitons](./Curations.md). 
+ * For simplicity, you should install using CocoaPods following the steps in [BVCuraitons](./BVCurations.md). 
 
 We'll use the `SDWebImage` pod to asynchronously download and cache images. So make sure your pod file has these components:
 

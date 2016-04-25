@@ -3,7 +3,7 @@ This page desribes how to use the Curations Custom Post API in order to send com
 ## Pre-requisites
 
  * This walkthrough presumes you have created a new **Single View Application** from XCode (**File > New > Project**)
- * For simplicity, you should install using CocoaPods following the steps in [Curaitons](./Curations.md). 
+ * For simplicity, you should install using CocoaPods following the steps in [BVCuraitons](./BVCurations.md). 
 
 
 ```ruby
