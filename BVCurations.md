@@ -2,11 +2,11 @@
 
 >**NOTE!** Using the Curations BVSDK module requires that you have your Client Id, Curations API key and feed groups ready. If you need assistance please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com).
 
-The Curations module provides support for the **Curations REST API** and **Curations Custom Post API**:
+The Curations module provides support for the **Curations Display** and **Curations Custom Posts**:
 
-  * **Curations REST API** - This support provides a fully customizable subclassed UICollectionView: `BVCurationsCollectionView`. This support allows you to quickly configure Curations REST API calls and display your custom feed groups with any UI sytling you choose. Using the `BVCurationsCollectionView` also will provide you with useful analytic reporting on impressions and user interactions for generating ROI reports. For a code walkthrough, see [Curations REST API](./Curations-REST-API).
+  * **Curations Display** - This support provides a fully customizable subclassed UICollectionView: `BVCurationsCollectionView`. This support allows you to quickly configure Curations REST API calls and display your custom feed groups with any UI sytling you choose. Using the `BVCurationsCollectionView` also will provide you with useful analytic reporting on impressions and user interactions for generating ROI reports. For a code walkthrough, see [Curations Display](./Curations-REST-API).
 
-  * **Curations Custom Post API** - Allows your users to submit custom photos and comments to your moderated Curations account. For a code walkthrough, see [Curations Custom Posts](./Curations-Custom-Posts)
+  * **Curations Custom Post** - Allows your users to submit custom photos and comments to your moderated Curations account. For a code walkthrough, see [Curations Custom Posts](./Curations-Custom-Posts)
 
 Installation and configuration instructions are given below. Or, if you just want to dig into the code, see the Curations example project under `/Example/Curations`. 
 
