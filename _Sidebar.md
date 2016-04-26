@@ -5,7 +5,7 @@
   * [Conversations](./BVConversations)
     * [Authenticity - iovation](./iovation)
   * [Curations](./BVCurations)
-     * [Curations Display](./Curations-REST-API)
+     * [Curations Display](./Curations-Display)
      * [Curations Custom Posts](./Curations-Custom-Posts)
   * [Recommendations](./BVRecommendations) (BETA!)
 * [BV Pixel](./BVSDK-BVPixel)
