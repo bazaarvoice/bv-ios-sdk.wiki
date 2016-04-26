@@ -9,8 +9,8 @@ This page desribes how to use the Curations Custom Post API in order to send com
 
 There are only 2 classes you need to be familiar with to create a Custom Post:
 
-   * `BVCurationsAddPostRequest` - This class provides default initalizers with the required parameters used to make the request. You can set any of the other properties defined in `BVCurationsAddPostRequest.h` when posting custom content.
-   * `BVCurationsPhotoUploader` - This class provides a `NSURLSessionUploadTask` wrapper that performs an asynchronous HTTP request with the properties set in the `BVCurationsAddPostRequest` object.
+   * **BVCurationsAddPostRequest** - This class provides default initalizers with the required parameters used to make the request. You can set any of the other properties defined in `BVCurationsAddPostRequest.h` when posting custom content.
+   * **BVCurationsPhotoUploader** - This class provides a `NSURLSessionUploadTask` wrapper that performs an asynchronous HTTP request with the properties set in the `BVCurationsAddPostRequest` object.
 
 ## Example Custom Post
 
