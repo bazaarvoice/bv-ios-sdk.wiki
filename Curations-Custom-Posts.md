@@ -2,7 +2,6 @@ This page desribes how to use the Curations Custom Post API in order to send com
 
 ## Pre-requisites
 
- * This walkthrough presumes you have created a new **Single View Application** from XCode (**File > New > Project**)
  * You should have a project with the BVCurations module installed as described in [BVCurations](./BVCurations). 
 
 ## Creating a Custom Post Request

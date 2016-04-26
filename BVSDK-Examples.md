@@ -27,7 +27,7 @@ The examples are located in the `/Examples` folder of this repository. The examp
 | Conversations/BrowsePhotoExample | BVConversations | Illustrates using the Bazaarvoice iOS SDK to query, browse and display ratings and reviews for products. |
 | Conversations/KitchenSink | BVConversations | Covers all the baseline method calls and their responses. It’s a good way for developers see the all the requests and responses of the SDK out of the box. |
 | Conversations/PhotoUploadExample | BVConversations | Illustrates using the Bazaarvoice iOS SDK to submit a photo-review that includes a user generated photo (camera/gallery), star rating and review text. |
-| Curations | BVCurations | This demo app shows how to create a BVCurationsFeedCollectionView with custom feed groups. Also provided is an "inspriration" PageView controller to show how to play videos and apply referenced products to a social feed item. |
+| Curations | BVCurations | This demo app shows how to create a BVCurationsFeedCollectionView with custom feed groups. The example also demonstrates a PageView controller with product references and demonstration on how to create Custom Posts. |
 
 
 
