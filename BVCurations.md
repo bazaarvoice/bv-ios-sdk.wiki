@@ -1,10 +1,21 @@
 ## Summary
 
->**NOTE! Using the Curations BVSDK module requires you have your client id, API key and feed groups ready. If you need assistance please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**.
+>**NOTE!** Using the Curations BVSDK module requires that you have your Client Id, Curations API key and feed groups ready. If you need assistance please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com).
 
-The Curations module provides a fully customizable UICollectionView you can easily add to your iOS project. Installation and configuration instructions are given below. Or, if you just want to dig into the code, see the Curations example project under `/Example/Curations`. 
+The Curations module provides support for the **Curations REST API** and **Curations Custom Post API**:
+
+  * **Curations REST API** - This support provides a fully customizable subclassed UICollectionView: `BVCurationsCollectionView`. This support allows you to quickly configure Curations REST API calls and display your custom feed groups with any UI sytling you choose. Using the `BVCurationsCollectionView` also will provide you with useful analytic reporting on impressions and user interactions for generating ROI reports. For a code walkthrough, see [Curations REST API](./Curations-REST-API).
+
+  * **Curations Custom Post API** - Allows your users to submit custom photos and comments to your moderated Curations account. For a code walkthrough, see [Curations Custom Posts](./Curations-Custom-Posts)
+
+Installation and configuration instructions are given below. Or, if you just want to dig into the code, see the Curations example project under `/Example/Curations`. 
+
+Before you get started with the Curations support, you will need to configure your project with the `BVCurations` module.
 
 ## Install the SDK
+
+>**NOTE!** These instructions show how to configue Curations using CocoaPods. If you are not using CocoaPods and installing the sources manually, please see the [manual install instructions](./BVSDK-Installation#manual-installation).
+
 Add the following line to your `Podfile`:
 
 ```ruby
@@ -20,7 +31,7 @@ $ pod install
 
 Then you can open the corresponding `.xcworkspace` file CocoaPods has created.
 
-## Configure the Curations Module:
+## Configure the Curations Module with `BVSDKManager`:
 
 ### Objective-C
 
