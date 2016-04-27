@@ -23,24 +23,32 @@ In the examples below, we upload an image from a URL. You can also upload an ima
 ...
 
 	// Required parameters
-    let aliasInput = "username"
-    let tokenInput = "user_token"
-    let textInput = "This is the user comment."
-    let groupsInput = ["pie-test"]
-    
-    let params = BVCurationsAddPostRequest(groups: groupsInput, withAuthorAlias: aliasInput, withToken: tokenInput, withText: textInput)
-    
-    // Some optional parameters
-    params.tags = ["tag1", "some-other-tag"]
-    params.photos = ["https://upload.wikimedia.org/wikipedia/commons/6/6f/Einstein-formal_portrait-35.jpg"]
-    
-    let uploadAPI = BVCurationsPhotoUploader()
-    
-    uploadAPI .submitCurationsContentWithParams(params, completionHandler: { () -> Void in
-            print("Upload success!")
-        }) { (error) -> Void in
-            print(error.localizedDescription)
-    }
+        let aliasInput = "username"
+        let tokenInput = "user_token"
+        let textInput = "Tutorial test..."
+        let groupsInput = ["pie-test"]
+        let image = UIImage(named: "YOUR_IMAGE_NAME_GOES_HERE")
+        
+        let params = BVCurationsAddPostRequest(groups: groupsInput,
+            withAuthorAlias: aliasInput,
+            withToken: tokenInput,
+            withText: textInput,
+            withImage: image!)
+        
+        // Some optional parameters
+        params.tags = ["tag1", "some-other-tag"]
+        // alternatively, you can upload a photo(s) via HTTPS instead of a UIImage
+        //params.photos = ["https://upload.wikimedia.org/wikipedia/commons/6/6f/Einstein-formal_portrait-35.jpg"]
+        
+        let uploadAPI = BVCurationsPhotoUploader()
+        
+        uploadAPI .submitCurationsContentWithParams(params,
+            completionHandler: { () -> Void in
+                print("Upload success!")
+            }) { (error) -> Void in
+                print(error.localizedDescription)
+        }
+        
 
 ```
 
