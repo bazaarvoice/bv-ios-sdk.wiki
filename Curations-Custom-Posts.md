@@ -19,14 +19,13 @@ In the examples below, we upload an image from a URL. You can also upload an ima
 
 ``` Swift
 	import BVSDK
-
 ...
 
-	// Required parameters
+        // Required parameters
         let aliasInput = "username"
         let tokenInput = "user_token"
-        let textInput = "Tutorial test..."
-        let groupsInput = ["pie-test"]
+        let textInput = "This is the user comment."
+        let groupsInput = ["YOUR-GROUP"]
         let image = UIImage(named: "YOUR_IMAGE_NAME_GOES_HERE")
         
         let params = BVCurationsAddPostRequest(groups: groupsInput,
