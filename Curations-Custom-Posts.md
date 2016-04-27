@@ -58,17 +58,24 @@ In the examples below, we upload an image from a URL. You can also upload an ima
 
 ...
 	
-	// Required params
- 	NSString *aliasInput = @"username";
+    // Required params
+    NSString *aliasInput = @"username";
     NSString *tokenInput = @"user_token";
     NSString *textInput = @"This is the user comment";
     NSArray *groupsInput = @[@"YOUR-GROUP"];
+    UIImage *image = [UIImage imageNamed:@"YOUR_IMAGE_NAME_GOES_HERE"];
     
-    BVCurationsAddPostRequest *params = [[BVCurationsAddPostRequest alloc] initWithGroups:groupsInput withAuthorAlias:aliasInput withToken:tokenInput withText:textInput];
+    BVCurationsAddPostRequest *params = [[BVCurationsAddPostRequest alloc]
+                                         initWithGroups:groupsInput
+                                         withAuthorAlias:aliasInput
+                                         withToken:tokenInput
+                                         withText:textInput
+                                         withImage:image];
     
     // Some optional params
     params.tags = @[@"tag1", @"some-other-tag"];
-    params.photos = @[@"https://upload.wikimedia.org/wikipedia/commons/6/6f/Einstein-formal_portrait-35.jpg"];
+    // alternatively, you can upload a photo(s) via HTTPS instead of a UIImage
+    //params.photos = @[@"https://upload.wikimedia.org/wikipedia/commons/6/6f/Einstein-formal_portrait-35.jpg"];
     
     BVCurationsPhotoUploader *uploadAPI = [[BVCurationsPhotoUploader alloc] init];
     
