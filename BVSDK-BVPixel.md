@@ -115,7 +115,7 @@ transaction.tax = 2.14;
   Sku is required but the more parameters provided the better
 */
  
-let firstItem = BVTransactionItem("123", 
+let firstItem = BVTransactionItem(sku:"123", 
                                   name: "cat food", 
                                   category: "pets", 
                                   price: 10.99, 
@@ -137,7 +137,7 @@ let transactionItems = [firstItem, secondItem]
   BVTransaction also has convenience setters for commonly used params
 */
 
-let transaction = BVTransaction("order id", 
+let transaction = BVTransaction(orderId:"order id", 
                           orderTotal: 33.11, 
                           orderItems: transactionItems, 
                           andOtherParams: ["state":"TX","email":"some.one@domain.com"])
