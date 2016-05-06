@@ -1,15 +1,4 @@
-After you have [installed](../BVSDK-Installation) the required BVSDK core modules and products, you can configre the BVSDK in your project.
+## This page has moved!!!
 
-For each module you install, check the module configuration instructions below:
+Please note the location for the new documentation and [go here](https://bazaarvoice.github.io/bv-ios-sdk/)!
 
-##### BVSDK Modules
-
-* [BVRecommendations](BVRecommendations)
-* [BVAdvertising](BVAdvertising)
-* [BVCurations](BVCurations)
-* [BVConversations](BVConversations)
-
-
-
-<p align="center"> [[/img/bvsdk_architecture.png]] </p>
-<br> 
